@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inference Report Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container"><a class="navbar-brand fw-bold" href="/">🩺 MedPredict</a></div>
+    </nav>
+
+    <div class="container my-5" style="max-width: 700px;">
+        {% if result.success %}
+            <div class="card result-card shadow p-4 bg-white {% if result.prediction == 1 %}border-start border-danger border-5{% else %}border-start border-success border-5{% endif %}">
+
+                <div class="text-center mb-4">
+                    {% if result.prediction == 1 %}
+                        <div class="text-danger display-1 mb-2">⚠️</div>
+                        <h2 class="text-danger fw-bold">Positive Indication Detected</h2>
+                        <p class="lead text-muted mt-2">The model detected parameters consistent with clinical risk markers for <strong>{{ result.disease }}</strong>.</p>
+                    {% else %}
+                        <div class="text-success display-1 mb-2">✅</div>
+                        <h2 class="text-success fw-bold">Negative / Normal Indication</h2>
+                        <p class="lead text-muted mt-2">The metrics analyzed fall within typical reference bounds for <strong>{{ result.disease }}</strong>.</p>
+                    {% endif %}
+                </div>
+
+                <hr class="my-4">
+
+                <div class="bg-light p-3 rounded text-center">
+                    <h5 class="text-secondary fw-bold mb-3">🧠 Model Analytics Evaluation Insights</h5>
+                    <p class="small text-muted mb-3">This matrix illustrates how accurately our backend algorithm categorized validation data samples during production training:</p>
+
+                    <img src="{{ url_for('static', filename='plots/' + result.plot_image) }}"
+                         alt="Model Evaluation Confusion Matrix"
+                         class="img-fluid rounded border shadow-sm"
+                         style="max-width: 85%; height: auto;">
+                </div>
+
+                <div class="text-center mt-4">
+                    {% if result.prediction == 1 %}
+                        <div class="alert alert-danger small py-2" role="alert">
+                            Please consult a qualified healthcare professional for formal medical evaluation.
+                        </div>
+                    {% else %}
+                        <div class="alert alert-success small py-2" role="alert">
+                            Metrics indicate a low structural vulnerability signature. Keep maintaining healthy habits!
+                        </div>
+                    {% endif %}
+
+                    <a href="/" class="btn btn-primary w-100 mt-2 py-2 fw-bold">Return to Dashboard</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="card result-card shadow p-5 bg-white border-start border-warning border-5 text-center">
+                <div class="text-warning display-1 mb-3">⚠️</div>
+                <h2 class="text-warning fw-bold">Inference Error</h2>
+                <p class="text-muted mt-3">{{ result.error }}</p>
+                <a href="/" class="btn btn-secondary mt-4">Return to Dashboard</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

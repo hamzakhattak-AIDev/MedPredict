@@ -1,0 +1,13 @@
+Disease Evaluation: LIVER
+Model Architecture Engine: Logistic Regression
+Accuracy Score: 0.7350
+
+Classification Metrics Matrix Details:
+              precision    recall  f1-score   support
+
+           0       0.67      0.18      0.28        34
+           1       0.74      0.96      0.84        83
+
+    accuracy                           0.74       117
+   macro avg       0.70      0.57      0.56       117
+weighted avg       0.72      0.74      0.68       117

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renal Health Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+    <div class="container my-5" style="max-width: 750px;">
+        <div class="card shadow p-4 border-0 rounded-3">
+            <h3 class="text-warning fw-bold text-center mb-4 text-dark">✨ Chronic Kidney Disease Analytics</h3>
+            <form action="/predict_kidney" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Age</label>
+                        <input type="number" name="age" class="form-control" placeholder="e.g. 48" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Blood Pressure</label>
+                        <input type="number" name="bp" class="form-control" placeholder="e.g. 80" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Specific Gravity</label>
+                        <input type="number" step="0.001" name="sg" class="form-control" placeholder="e.g. 1.020" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Albumin (0-5)</label>
+                        <input type="number" name="al" class="form-control" placeholder="e.g. 1" required min="0" max="5">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Sugar (0-5)</label>
+                        <input type="number" name="su" class="form-control" placeholder="e.g. 0" required min="0" max="5">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Blood Glucose Random</label>
+                        <input type="number" name="bgr" class="form-control" placeholder="e.g. 121" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Blood Urea</label>
+                        <input type="number" name="bu" class="form-control" placeholder="e.g. 36" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Serum Creatinine</label>
+                        <input type="number" step="0.1" name="sc" class="form-control" placeholder="e.g. 1.2" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Sodium (mEq/L)</label>
+                        <input type="number" name="sod" class="form-control" placeholder="e.g. 138" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Potassium (mEq/L)</label>
+                        <input type="number" step="0.1" name="pot" class="form-control" placeholder="e.g. 4.1" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Hemoglobin (g/dL)</label>
+                        <input type="number" step="0.1" name="hemo" class="form-control" placeholder="e.g. 15.4" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Packed Cell Volume</label>
+                        <input type="number" name="pcv" class="form-control" placeholder="e.g. 44" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">WBC Count</label>
+                        <input type="number" name="wc" class="form-control" placeholder="e.g. 7800" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">RBC Count</label>
+                        <input type="number" step="0.1" name="rc" class="form-control" placeholder="e.g. 5.2" required min="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Red Blood Cells</label>
+                        <select name="rbc" class="form-select" required>
+                            <option value="1">Normal</option>
+                            <option value="0">Abnormal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Pus Cell</label>
+                        <select name="pc" class="form-select" required>
+                            <option value="1">Normal</option>
+                            <option value="0">Abnormal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Pus Cell Clumps</label>
+                        <select name="pcc" class="form-select" required>
+                            <option value="0">Not Present</option>
+                            <option value="1">Present</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Bacteria</label>
+                        <select name="ba" class="form-select" required>
+                            <option value="0">Not Present</option>
+                            <option value="1">Present</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Hypertension</label>
+                        <select name="htn" class="form-select" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Diabetes Mellitus</label>
+                        <select name="dm" class="form-select" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Coronary Artery</label>
+                        <select name="cad" class="form-select" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Appetite</label>
+                        <select name="appet" class="form-select" required>
+                            <option value="1">Good</option>
+                            <option value="0">Poor</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Pedal Edema</label>
+                        <select name="pe" class="form-select" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Anemia</label>
+                        <select name="ane" class="form-select" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning w-100 mt-4 py-2 fw-bold shadow-sm text-dark">Analyze Renal Profile</button>
+                <a href="/" class="btn btn-outline-secondary w-100 mt-2 py-2">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

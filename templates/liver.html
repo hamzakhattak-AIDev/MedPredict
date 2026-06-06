@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Health Assessment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+    <div class="container my-5" style="max-width: 600px;">
+        <div class="card shadow p-4 border-0 rounded-3">
+            <h3 class="text-success fw-bold text-center mb-4">🧪 Liver Function Evaluator</h3>
+            <form action="/predict_liver" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Age</label>
+                        <input type="number" name="age" class="form-control" placeholder="Age" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Gender</label>
+                        <select name="gender" class="form-select" required>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Total Bilirubin</label>
+                        <input type="number" step="0.1" name="tot_bilirubin" class="form-control" placeholder="e.g. 1.2" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Direct Bilirubin</label>
+                        <input type="number" step="0.1" name="direct_bilirubin" class="form-control" placeholder="e.g. 0.4" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Total Proteins</label>
+                        <input type="number" step="0.1" name="tot_proteinis" class="form-control" placeholder="e.g. 6.5" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Albumin</label>
+                        <input type="number" step="0.1" name="albumin" class="form-control" placeholder="e.g. 3.2" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">A/G Ratio</label>
+                        <input type="number" step="0.01" name="ag_ratio" class="form-control" placeholder="e.g. 1.0" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">SGPT (ALT)</label>
+                        <input type="number" name="sgpt" class="form-control" placeholder="e.g. 40" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">SGOT (AST)</label>
+                        <input type="number" name="sgot" class="form-control" placeholder="e.g. 35" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Alkaline Phosphatase</label>
+                        <input type="number" name="alkphos" class="form-control" placeholder="e.g. 150" required min="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mt-4 py-2 fw-bold shadow-sm">Analyze Liver Profile</button>
+                <a href="/" class="btn btn-outline-secondary w-100 mt-2 py-2">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
